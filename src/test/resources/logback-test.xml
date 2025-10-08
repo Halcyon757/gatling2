@@ -3,28 +3,21 @@
 
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
-            <pattern>%d{HH:mm:ss.SSS} [%-5level] %logger{15} - %msg%n%rEx</pattern>
-            <immediateFlush>false</immediateFlush>
+            <pattern>%d{HH:mm:ss.SSS} [%-5level] %logger{36} - %msg%n%rEx</pattern>
+            <immediateFlush>true</immediateFlush>
         </encoder>
     </appender>
 
-    <timestamp key="tiestamp" datePattern="yyyy-MM-dd'T'HH:mm:ss"/>
+    <!-- ВСЕ HTTP запросы/ответы -->
+    <logger name="io.gatling.http.engine.response" level="TRACE" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
 
-    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
-        <file>logs/test_${timestamp}.log</file>
-        <append>true</append>
-        <encoder>
-            <pattern>%d{HH:mm:ss.SSS} [%-5level] %logger{15} - %msg%n%rEx</pattern>
-        </encoder>
-    </appender>
+    <!-- Остальное — только ошибки -->
+    <logger name="io.gatling.http.ahc" level="ERROR"/>
+    <logger name="com.github.phisgr.gatling.grpc" level="ERROR"/>
 
-    <!-- TRACE logs all HTTP requests/response, DEBUG logs only failed HTTP requests/response-->
-    <logger name="io.gatling.http.engine.response" level="TRACE" />
-    <logger name="io.gatling.http.ahc" level="DEBUG" />
-    <logger name="com.github.phisgr.gatling.grpc" level="TRACE" />
-
-
-    <root level="DEBUG">
+    <root level="ERROR">
         <appender-ref ref="CONSOLE"/>
     </root>
 

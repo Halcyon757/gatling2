@@ -15,7 +15,7 @@ object PetActions {
     .post("/pet")
     .header("Accept", "application/json")
     .body(StringBody(
-      s"""
+      """
         |{
         |  "id": #{petId},
         |  "name": "doggie",

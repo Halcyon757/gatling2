@@ -7,7 +7,7 @@ object HttpSherlockActions {
   val postLogin = http("POST /api/token/")
     .post("/api/token/")
     .header("Accept", "application/json")
-    .body(StringBody("""{"username": "sherlock", "password": "password1"}"""))
+    .body(StringBody("""{"username": "#{username}", "password": "#{password}"}"""))
     .asJson
     .check(status is 200, jsonPath("$.access").saveAs("accessToken"), jsonPath("$.user_id").saveAs("userId"))
 

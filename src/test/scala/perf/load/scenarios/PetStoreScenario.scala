@@ -17,9 +17,5 @@ class PetStoreScenario {
     .pause(500.milliseconds)
     .exec(PetActions.findPetById)
     .pause(3.seconds, 10.seconds) // как будто thinkTime
-    .repeat(_ => io.gatling.commons.validation.Success(3)) { // поллинг
-      pace(2.seconds)
-        .exec(PetActions.findPetById)
-    }
     .exec(PetActions.updatePet)
 }

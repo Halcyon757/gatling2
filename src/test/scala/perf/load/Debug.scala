@@ -7,7 +7,7 @@ import perf.load.scenarios._
 class Debug extends Simulation {
 
   setUp(
-    PetStoreScenario().inject(atOnceUsers(30)),
+    HttpSherlockScenario().inject(atOnceUsers(1)),
   ).protocols(
     httpProtocol,
   ).assertions(

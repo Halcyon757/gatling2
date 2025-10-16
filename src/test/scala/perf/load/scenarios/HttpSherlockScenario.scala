@@ -12,6 +12,6 @@ class HttpSherlockScenario {
 
   val scn: ScenarioBuilder = scenario("Http Sherlock Scenario")
     .exec(HttpSherlockActions.postLogin)
-    .exec(HttpSherlockActions.getUserInfo)
+//    .exec(HttpSherlockActions.getUserInfo)
 
 }

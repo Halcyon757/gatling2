@@ -9,6 +9,7 @@ lazy val root = (project in file("."))
         organization := "perf",
         scalaVersion := "2.13.16",
         version      := "0.1.0",
+        libraryDependencies += "com.google.code.gson" % "gson" % "2.11.0",
       ),
     ),
     name := "load",
